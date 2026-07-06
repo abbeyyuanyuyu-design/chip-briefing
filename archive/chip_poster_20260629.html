@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="袁雨雨" />
+<title>全球芯片供应链每日动态简报 · 2026 / 06 / 26 – 06 / 28</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --bg-2:#eef3f9;
+    --panel:#ffffff;
+    --panel-soft:#f8fbff;
+    --border:#d9e3f0;
+    --text:#16202a;
+    --muted:#5f6b7a;
+    --accent:#2f6feb;
+    --accent-soft:#eaf2ff;
+    --green:#1f9d55;
+    --red:#d1242f;
+    --gray:#6b7280;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .poster{max-width:1040px;margin:0 auto;padding:16px 14px 24px}
+  .hero{background:linear-gradient(135deg,#ffffff 0%,#f2f7ff 100%);border:1px solid #cfe0ff;border-radius:18px;padding:18px 18px 14px;box-shadow:0 8px 24px rgba(33,58,102,.06)}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid #cfe0ff;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+  h1{margin:10px 0 6px;font-size:28px;line-height:1.15;letter-spacing:.1px}
+  .subtitle{font-size:13px;color:#314154;line-height:1.6;max-width:880px}
+  .meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .meta span{padding:4px 8px;border-radius:999px;background:#f6f9fc;border:1px solid #e3eaf3}
+
+  .signal-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .signal-box{background:#fbfdff;border:1px solid #e0e9f5;border-radius:12px;padding:10px 10px 9px}
+  .signal-box .k{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.65px}
+  .signal-box .v{margin-top:4px;font-size:18px;font-weight:800;line-height:1.15}
+  .signal-box .s{margin-top:4px;color:#526174;font-size:11px;line-height:1.45}
+
+  .section{margin-top:18px}
+  .section-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 12px;background:linear-gradient(135deg,#ffffff 0%,#f3f7ff 100%);border:1px solid #cfe0ff;border-radius:12px}
+  .section-head .idx{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid #cfe0ff;padding:3px 8px;border-radius:999px;letter-spacing:.4px}
+  .section-head h2{margin:0;font-size:16px;letter-spacing:.1px;flex:1}
+  .section-head .note{font-size:11px;color:var(--muted);font-family:var(--mono)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel) 0%,var(--panel-soft) 100%);border:1px solid var(--border);border-radius:14px;padding:13px 13px 11px;overflow:hidden;min-height:200px}
+  .card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:7px}
+  .tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.25px;border:1px solid transparent;white-space:nowrap}
+  .tag.green{color:var(--green);background:#e9f8ef;border-color:#bde7cb}
+  .tag.red{color:var(--red);background:#fdecec;border-color:#f6c2c6}
+  .tag.gray{color:var(--gray);background:#f1f3f5;border-color:#dde2e7}
+  .sector{font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+  .headline{margin:0 0 7px;font-size:16.5px;font-weight:800;line-height:1.3}
+  .summary{color:#3c4a5c;font-size:12.5px;line-height:1.58;margin-bottom:8px}
+  .impact{padding:8px 9px;border-radius:10px;background:#eff5ff;border:1px solid #d8e6ff;font-size:11.8px;line-height:1.55;color:#27476b}
+  .bottom{margin-top:auto;padding-top:8px;border-top:1px dashed #dbe4ee;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .bottom .line{font-size:10.5px;color:var(--muted);font-family:var(--mono);flex:1;min-width:0}
+  .read-more{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#ffffff;border:1px solid #cfe0ff;color:var(--accent);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.2px;white-space:nowrap;transition:all .15s ease}
+  .read-more:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-1px)}
+  .read-more svg{width:10px;height:10px}
+
+  .empty-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#fbfcfe;border:1px dashed #cdd9e8;border-radius:14px;padding:14px 15px;min-height:120px}
+  .empty-card .t{font-size:13px;font-weight:800;color:#41506a}
+  .empty-card .d{margin-top:6px;font-size:11.6px;line-height:1.6;color:var(--muted)}
+
+  .footer{margin-top:14px;background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:11px 15px;color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
+  .footer b{color:#314154}
+  @media (max-width:900px){
+    .signal-strip{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    h1{font-size:24px}
+  }
+  @media (max-width:620px){
+    .poster{padding:10px 10px 18px}
+    .hero{padding:14px 14px 12px;border-radius:14px}
+    .signal-strip{grid-template-columns:1fr 1fr;gap:6px}
+    .grid{grid-template-columns:1fr}
+    h1{font-size:21px}
+    .headline{font-size:15.5px}
+    .card{padding:11px 11px 10px;min-height:auto}
+  }
+</style>
+</head>
+<body>
+  <main class="poster">
+    <section class="hero">
+      <div class="eyebrow">GLOBAL SEMI SUPPLY CHAIN · 3 DAYS</div>
+      <h1>全球芯片供应链每日动态简报 2026 / 06 / 26 – 06 / 28</h1>
+      <div class="subtitle">本期五大主线：存储超级周期延续、CoWoS-L 与 CPO 双线扩张、苹果转向中国 DRAM、字节跳动重押 AI 基建、国产先进封装与 EDA+IP 整合提速。</div>
+      <div class="meta">
+        <span>生成时间 2026-06-29 15:45 CST</span>
+        <span>分析师 袁雨雨</span>
+        <span>形式 单文件 HTML</span>
+        <span>覆盖 06/26–06/28</span>
+        <span>信号 15 条</span>
+      </div>
+
+      <div class="signal-strip">
+        <div class="signal-box">
+          <div class="k">判断 01</div>
+          <div class="v">存储超级周期</div>
+          <div class="s">美光 Q3 创 47 年最佳；HBM 紧供延至 2027 后；苹果转向长鑫。</div>
+        </div>
+        <div class="signal-box">
+          <div class="k">判断 02</div>
+          <div class="v">CoWoS × CPO 双线扩张</div>
+          <div class="s">NVIDIA 2027 CoWoS-L 91 万颗；Spectrum-X CPO 交换机量产；康宁 Glass Bridge 落地。</div>
+        </div>
+        <div class="signal-box">
+          <div class="k">判断 03</div>
+          <div class="v">国产链落子加速</div>
+          <div class="s">甬矽 103 亿、长电 78 亿扩封测；大基金三期注资中微；概伦 EDA+IP 过审。</div>
+        </div>
+        <div class="signal-box">
+          <div class="k">判断 04</div>
+          <div class="v">供给侧扰动叠加</div>
+          <div class="s">SK 海力士氟泄漏 + HBM4 减产；12 英寸硅片全球同步涨价。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 板块 1：晶圆代工 & CPU ============ -->
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 01</span>
+        <h2>晶圆代工 &amp; CPU</h2>
+        <span class="note">先进制程节奏 · 产能定价权 · CPU 制程进展</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Foundry · 估值</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">美银证券：上调台积电目标价至 590 美元，先进封装支撑长期红利</div>
+          <div class="summary">美银证券在 AI 半导体深度报告中维持台积电"买入"评级，将其 ADR 目标价由 490 美元上调至 590 美元，同步上调 2026–2028 年盈利预期，并将台积电 2026 / 2027 营收增速预期上修至 40% / 39%。报告核心动因不仅是 3nm / 2nm 先进制程，而是 CoWoS、SoIC 先进封装带来的长期量价齐升。Susquehanna 同期将目标价上调至 575 美元，单周台积电股价涨约 9%。</div>
+          <div class="impact"><b>影响：</b>市场进一步把"先进制程+先进封装+定价权"三位一体定价为台积电核心溢价，CoWoS 议价权与高利润率是后续估值的关键变量。</div>
+          <div class="bottom">
+            <div class="line">2026-06-27 / 06-28 · Bloomberg / 美银证券 / Susquehanna</div>
+            <a class="read-more" href="https://finance.sina.com.cn/stock/usstock/summary/2026-06-28/doc-iniewssh4359673.shtml" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Foundry · 路线图</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">台积电 2026 上海技术论坛纪要：N2/N2P/A16 全部锁定 2026 下半年</div>
+          <div class="summary">台积电 6 月 25 日于上海国际会议中心举办 2026 China Technology Symposium 闭门客户会，6 月 26–27 日业内集中解读：N2 已于 2025Q4 量产；N2P 计划 2026 下半年量产；搭载 Super Power Rail 的 A16 也将于 2026 下半年生产就绪；N2X / N2U 分别瞄准 2027 / 2028。相较 N2P，A16 在同等功耗下速度提升 8–10%、芯片密度提升 8–10%。</div>
+          <div class="impact"><b>影响：</b>2nm 家族从"纸面节点"全面切入量产节奏，叠加 CFET 已开始预研，先进制程供给侧的差异化竞争提前进入 2027 年窗口。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 · SEMI / 电子工程专辑</div>
+            <a class="read-more" href="https://www.semi.org.cn/site/semi/article/44088c0005354e4781ea16226f52bcfb.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">CPU · 制程分配</div>
+            <div class="tag gray">中性</div>
+          </div>
+          <div class="headline">苹果 M6 锁定 TSMC N2、M7 部分代工传闻外包至 Intel 18A-P</div>
+          <div class="summary">新浪财经 / cnBeta 综合 Bloomberg 与产业链消息：苹果 M6（代号 Komodo）确认为首款采用 TSMC N2 工艺的芯片，2026H2 随新款 OLED MacBook Pro 推出，面板订单已锁定；为缓解台积电 2nm 产能紧张，苹果计划将部分 M7 系列交由 Intel 18A-P 代工，加速向 M7 架构过渡。基础版 M7 内存带宽预计提升至约 240GB/s（M5 为 153GB/s）。新浪财经 6/26 同时驳斥"苹果跳过 M6"传闻，称不符合半导体行业研发周期常识。</div>
+          <div class="impact"><b>影响：</b>苹果首次在主力 CPU 上对 TSMC + Intel 双源策略做实质布局，Intel 代工业务获顶级客户背书；台积电 2nm 产能紧张被市场再次量化。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 · 新浪财经 / Bloomberg / cnBeta</div>
+            <a class="read-more" href="https://finance.sina.com.cn/stock/usstock/summary/2026-06-26/doc-iniesene0733273.shtml" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 板块 2：先进封装 & 3D 集成 ============ -->
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 02</span>
+        <h2>先进封装 &amp; 3D 集成</h2>
+        <span class="note">CoWoS / FOPLP / 玻璃基板 / SoIC</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">OSAT · 扩产</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">甬矽电子拟 103 亿元投建 IC 封测三期项目，国产先进封装扩产潮再加码</div>
+          <div class="summary">甬矽电子（688362.SH）6 月 26 日晚间公告，拟在中意宁波生态园投建"微电子高端集成电路 IC 封装测试三期项目"，总投资 103 亿元，建设期 96 个月，主要上 BUMP、2.5D、FC、WB 等产线。叠加 6/24 长电科技公告 78 亿元在上海临港新建高端先进封测厂，国产封测四巨头 2026 上半年累计扩产投资突破 274 亿元，甬矽以双基地累计 124 亿元领跑。</div>
+          <div class="impact"><b>影响：</b>HBM 12 层化、CoWoS / 2.5D 国产替代窗口打开，国内封测从"配套"升级为"AI 时代核心基础设施"，估值体系正在重构。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 / 06-27 · 财联社 / 证券时报 / 时代财经</div>
+            <a class="read-more" href="https://www.cls.cn/detail/2410617" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">3D 集成 · CoWoS-L</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">摩根士丹利：英伟达 2027 仍是台积电 CoWoS-L 头号客户，预计 91 万颗</div>
+          <div class="summary">摩根士丹利最新研报指出，在台积电 CoWoS 先进封装产能争夺中，英伟达将稳居 2027 年最大客户：Blackwell / Rubin 系列 AI GPU 采用 CoWoS-L 封装，2027 年产能预估约 91 万颗，同比增长约 40%；Vera CPU 则采用 CoWoS-R。AMD 紧随其后，谷歌、亚马逊、Meta 等自研 ASIC 客户也在持续加码。</div>
+          <div class="impact"><b>影响：</b>CoWoS-L 产能仍由头部 AI 芯片厂分食，OSAT 上游的玻璃基板、HBM 堆叠层数、3D 集成路径都被纳入 2027 备货周期。</div>
+          <div class="bottom">
+            <div class="line">2026-06-27 · 摩根士丹利 / 新浪科技</div>
+            <a class="read-more" href="https://finance.sina.com.cn/tech/discovery/2026-06-27/doc-iniewnkk4398348.shtml" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Packaging · 架构创新</div>
+            <div class="tag gray">中性</div>
+          </div>
+          <div class="headline">高通发布 AI 数据中心平台 Dragonfly，HBC 技术瞄准 HBM 成本</div>
+          <div class="summary">DigiTimes 报道，高通在年度投资者日发布新一代 AI 数据中心平台 Dragonfly，主打"高带宽计算（High Bandwidth Compute, HBC）"新技术，作为切入 AI 数据中心、压低 HBM 相关成本的关键武器，直接对标英伟达、AMD 以及一批 AI 芯片初创企业。日月光投控同步透露 2026 年同步推进 15 座新建 / 扩建厂区，全球首条经济规模 FOPLP 量产线计划年底投产，年度资本开支上修至 85 亿美元。</div>
+          <div class="impact"><b>影响：</b>HBM 高成本与紧供给催生"绕开 / 优化 HBM"的架构创新；FOPLP / 玻璃基板从样品阶段走向量产，2027–2028 OSAT 资本开支竞赛持续升温。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 / 06-27 · DigiTimes / 财联社</div>
+            <a class="read-more" href="https://www.digitimes.com/news/a20260626PD219/qualcomm-hbm-data-data-center-technology.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 板块 3：存储器 ============ -->
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 03</span>
+        <h2>存储器 · DRAM / NAND / HBM</h2>
+        <span class="note">三巨头格局 · HBM4 节奏 · 国产替代</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · 终端转向</div>
+            <div class="tag red">风险</div>
+          </div>
+          <div class="headline">FT / Bloomberg：苹果游说美国政府，寻求采购中国长鑫存储（CXMT）DRAM</div>
+          <div class="summary">Bloomberg 援引英国《金融时报》6 月 27 日独家报道，6 位知情人士透露：为缓解内存芯片涨价带来的成本压力，苹果正向白宫与美国商务部游说，希望获批采购被列入军用清单的中国半导体企业长鑫存储（CXMT）的 DRAM。目前仅处游说阶段，苹果 / 长鑫 / 美商务部三方均未公开回应；苹果 6/25 已上调 Mac 与 iPad 价格。</div>
+          <div class="impact"><b>影响：</b>三星 / SK 海力士 / 美光"三巨头"对苹果 DRAM 的定价权遭挑战；长鑫存储一旦获批，将以"打破寡头"逻辑重估，国内 DRAM 国产替代提速。</div>
+          <div class="bottom">
+            <div class="line">2026-06-27 · Bloomberg / Financial Times</div>
+            <a class="read-more" href="https://www.bloomberg.com/news/articles/2026-06-27/apple-seeks-us-approval-to-buy-chips-from-blacklisted-cxmt-ft" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · 财报</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">美光 Q3 FY2026 创 47 年最佳，HBM 紧供给被指延续至 2027 后</div>
+          <div class="summary">美光科技（MU）于 6/25 盘后披露 Q3 FY2026 业绩并于 6/26 全球发酵：营收 414.6 亿美元（同比 +346%），Non-GAAP EPS 25.11 美元，毛利率 84.9%，均创历史新高；指引 Q4 营收 500±10 亿美元、Non-GAAP EPS 30–32 美元，均远超市场预期。管理层称 HBM 供需紧张预计将持续至 2027 年以后，HBM4 12-high 良率爬坡速度是 HBM3E 的两倍，HBM 累计收入已破 10 亿美元。盘后股价大涨约 16%。</div>
+          <div class="impact"><b>影响：</b>HBM 超级周期获存储龙头业绩兑现，HBM4 量产节奏从"路线图"变为"出货数字"，AI 算力需求外溢至 1γ DRAM、G9 NAND 全产品线。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 · 美光 / 东方财富 / 证券时报</div>
+            <a class="read-more" href="https://finance.eastmoney.com/a/202606253782402227.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · 产能策略</div>
+            <div class="tag gray">中性</div>
+          </div>
+          <div class="headline">SK 海力士放缓 HBM4 扩产、加码通用 DRAM，市场震荡后券商再上调评级</div>
+          <div class="summary">韩国《朝鲜日报》ChosunBiz 与 DigiTimes 先后披露 SK 海力士将放缓部分原定向 HBM4 过渡的 HBM3E 第五代产线改造，把更多产能投向毛利率反超 HBM 的通用 DRAM；KOSPI 因此触发 9.99% 单日下跌 + 双重熔断，美光、西部数据次日同步重挫。Phillip 邓声兴 6/27 评论指出：HBM 超级周期未变，短期波动不改长期景气，并维持向上预期。</div>
+          <div class="impact"><b>影响：</b>"先收割再切换"取舍让现有制式 DRAM 高价位维持更久，HBM4 量产节奏后移；HBM 与通用 DRAM 双重紧供给下，存储涨价行情扩散到更多品类。</div>
+          <div class="bottom">
+            <div class="line">2026-06-27 · ChosunBiz / DigiTimes / Phillip Securities</div>
+            <a class="read-more" href="http://m.toutiao.com/group/7655977360768795146/" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · 供给风险</div>
+            <div class="tag red">风险</div>
+          </div>
+          <div class="headline">SK 海力士氟泄漏触发韩国 25 座芯片厂安全检查</div>
+          <div class="summary">DigiTimes 报道，SK 海力士发生氟（fluorine）泄漏事件，韩国当局对 25 座芯片相关工厂启动安全检查。在 HBM/DRAM 产能高负荷运行的背景下，事故暴露存储制造环节的安全管控与供给稳定性风险。</div>
+          <div class="impact"><b>影响：</b>安全检查可能短期扰动部分产能与排产，给本已紧张的存储供给再添不确定性；保险与合规成本上行也将向价格端传导。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 · DigiTimes</div>
+            <a class="read-more" href="https://www.digitimes.com/news/a20260626PD222/sk-hynix-industrial-fire-economy-semiconductor-industry.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 板块 4：IP · EDA ============ -->
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 04</span>
+        <h2>IP · EDA · Design Services</h2>
+        <span class="note">设计工具链 · 本土整合</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">EDA · M&amp;A</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">概伦电子重大资产重组获证监会注册通过，构筑 EDA+IP 双引擎</div>
+          <div class="summary">新华社《经济参考报》报道，概伦电子（688206.SH）以发行股份及支付现金并募集配套资金方式，收购成都锐成芯微 100% 股权及纳能微电子（成都）45.64% 股权，于 6 月 26 日获中国证监会同意注册批复，正式形成 EDA + IP 协同的战略格局，对标新思 / 铿腾"EDA+IP"路线。</div>
+          <div class="impact"><b>影响：</b>国产 EDA 头部以并购补齐 IP 短板，本土设计工具链整合加速，与海外双寡头的差距开始结构性收窄。</div>
+          <div class="bottom">
+            <div class="line">2026-06-28 · 新华社《经济参考报》</div>
+            <a class="read-more" href="http://jjckb.xinhuanet.com/20260628/98e2e81d7d404d8f88db09e8d69b689e/c.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <div class="empty-card">
+          <div class="t">海外 IP / 设计服务：本期无重大动态</div>
+          <div class="d">本窗口内 Synopsys、Cadence、Arm 等海外 IP / EDA 巨头未见落入 06/26–28 的重大产品 / 并购 / 财报公告。后续若有窗口内进展将补充。</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 板块 5：设备材料 & 光互连基板（含 CPO / 硅光） ============ -->
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 05</span>
+        <h2>设备材料 &amp; 光互连基板</h2>
+        <span class="note">设备扩产 · 材料涨价 · CPO / 硅光</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Materials · 硅片</div>
+            <div class="tag red">风险</div>
+          </div>
+          <div class="headline">12 英寸硅片全球同步涨价：立昂微 7/1 上调 10–15%，信越 / SUMCO / 环球晶圆跟进</div>
+          <div class="summary">36 氪报道，立昂微宣布自 7 月 1 日起上调硅片价格 10%–15%；几乎同时，信越化学、SUMCO、环球晶圆三大国际巨头同步上调 12 英寸硅片价格，其中 <b>AI 专用硅片涨幅尤为突出</b>。2026Q2 长协集中到期叠加 AI 算力需求井喷，新一轮硅片上行周期正式开启。</div>
+          <div class="impact"><b>影响：</b>硅片成本上行将向晶圆代工、存储、Foundry-Lite 全链条传导，进一步抬升先进制程报价中枢；AI 专用规格成为价格爆破点。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 · 36 氪</div>
+            <a class="read-more" href="https://36kr.com/p/3869826792281349" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Equipment · 并购</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">中微公司收购杭州众硅收官，大基金三期出资约 8 亿元认购 53.33%</div>
+          <div class="summary">上海证券报、证券时报 e 公司报道，中微公司（688012.SH）以发行股份方式收购杭州众硅 64.69% 股权的配套募资完成认购：总额 15 亿元，国家大基金三期（国投集新）认购 53.33%（约 8 亿元）、上海浦东新兴产业投资有限公司认购 40%。新浪财经 6/25 同步披露验资报告。</div>
+          <div class="impact"><b>影响：</b>中微通过并购补齐 CMP 抛光设备拼图，向"刻蚀+薄膜+量检测+湿法+CMP"平台型厂商演进；大基金三期资金正式集中流向核心设备龙头。</div>
+          <div class="bottom">
+            <div class="line">2026-06-26 · 上海证券报 / 证券时报</div>
+            <a class="read-more" href="http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12409152&stockid=688012" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">CPO · 玻璃基板</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">康宁发布 Glass Bridge 玻璃基光互连，瞄准下一代 CPO 数据中心架构</div>
+          <div class="summary">2026 年 6 月 24 日，韩国首尔 AI 数据中心光通信互联技术大会上，康宁公司（Corning）正式发布玻璃基光互连解决方案 <b>Glass Bridge</b>：通过玻璃基板上的光刻标记和 TGV 通孔实现光纤与硅光芯片的无源被动对准，最高 24 通道，耦合损耗目标 < 2 dB（实测 < 1.5 dB），免有源对准。康宁同步展示了将玻璃基板与光互连结合的下一代 CPO 架构，并发布"GlassWorks AI"光通信平台。21 世纪经济报道、同花顺 6/25–26 跟进。</div>
+          <div class="impact"><b>影响：</b>耦合损耗与高密度集成是制约 CPO 规模化商用 2 年的关键卡点，玻璃基方案打通后，光模块、光纤、玻璃基板三大产业链同步受益，光互连进入产业兑现期。</div>
+          <div class="bottom">
+            <div class="line">2026-06-25 · 康宁 / 21 世纪经济报道 / 同花顺</div>
+            <a class="read-more" href="https://m.10jqka.com.cn/20260625/c677708898.shtml" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">CPO · 硅光交换机</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">DigiTimes：英伟达 CPO 路线图清晰，Spectrum-X 硅光交换机按计划 2026H2 量产</div>
+          <div class="summary">DigiTimes 6 月 25 日报道：英伟达 Scale-Up CPO 交换机路线图正在成形，AI 机柜带宽将从 Blackwell 时代约 130 TB/s 提升至 Feynman 时代 1 PB/s 以上，覆盖 Blackwell / Rubin / Rubin Ultra / Feynman 全代次，台积电 COUPE 平台被点名为关键工艺。21 世纪经济报道同日援引英伟达网络业务高级副总裁 Gilad Shainer 表态：Spectrum-X 以太网 CPO 交换机将按既定计划于 2026 下半年启动量产和客户导入，并不存在所谓"CPO 延期"问题。</div>
+          <div class="impact"><b>影响：</b>AI 算力集群正式跨入"光互联"商用临界，光通信芯片成为百万级 GPU 集群的新瓶颈；硅光、光引擎、异构封装专利布局完整的 Marvell / Broadcom 占据先发优势。</div>
+          <div class="bottom">
+            <div class="line">2026-06-25 · DigiTimes / 21 世纪经济报道</div>
+            <a class="read-more" href="https://www.digitimes.com/news/a20260625PD213/nvidia-cpo-infrastructure-optics-roadmap-tsmc.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 板块 6：政策 & 算力 & 字节 ============ -->
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 06</span>
+        <h2>政策 &amp; 算力 &amp; 字节</h2>
+        <span class="note">中美链条 · AI 算力 · 字节跳动</span>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">字节跳动 · AI 基建</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">字节跳动洽谈 200 亿美元海外贷款，押注 2026 年 700 亿美元 AI Capex</div>
+          <div class="summary">Bloomberg 等多家媒体披露：字节跳动正与多家银行初步洽谈一笔约 200 亿美元（约 1361 亿元人民币）的海外贷款，期限 3 年可延至 5 年，若落地将创公司史上最大单笔境外融资纪录，资金主要投向 AI 算力基础设施与数据中心扩建。背景是字节 2026 年 AI 资本开支预计将从 2025 年约 1500–1600 亿元跃升至 2000 亿元至 700 亿美元区间。新浪财经、DigiTimes、36 氪出海等 6/25–6/28 持续跟进。</div>
+          <div class="impact"><b>影响：</b>字节正式加入"Hyper-Capex"阵营，国内 AI 算力链（GPU、HBM、先进封装、液冷、光模块、电源）2026H2 订单确定性进一步强化。</div>
+          <div class="bottom">
+            <div class="line">2026-06-25 / 06-26 · Bloomberg / 新浪财经 / DigiTimes</div>
+            <a class="read-more" href="https://cj.sina.cn/articles/view/3100860304/b8d35f9000101ndis" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">算力 · GPU 量产</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">英伟达 Vera Rubin 全面量产，字节等头部客户进入部署规划</div>
+          <div class="summary">上海证券报报道，英伟达股东大会上 CEO 黄仁勋宣布 Vera Rubin 架构现已进入全面量产阶段：2026Q3 启动 Rubin 量产出货，Q4 至 2027Q1 大规模放量；Rubin 平台采用 100% 全液冷设计、集成 6 颗核心芯片。Anthropic、OpenAI、字节跳动等头部 AI 客户均进入部署规划，戴尔、联想、HPE、富士康、华硕等数百家服务器厂商同步备产。</div>
+          <div class="impact"><b>影响：</b>Rubin 2026H2 起将与字节 200 亿美元贷款 / 700 亿美元 Capex 直接共振，全液冷、HBM4、CoWoS-L、CPO 关键环节进入需求兑现期。</div>
+          <div class="bottom">
+            <div class="line">2026-06-25 / 06-26 · 上海证券报 / NVIDIA / 36 氪</div>
+            <a class="read-more" href="http://m.toutiao.com/group/7655141568742998534/" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 信源说明（极简） ============ -->
+    <section class="footer">
+      本期信源：<b>Reuters · Bloomberg · Financial Times · DigiTimes · TrendForce · 美银证券 · 摩根士丹利 · SEMI · 上海证券报 · 财联社 · 证券时报 · 新华社《经济参考报》 · 36 氪 · 东方财富 · 厂商官网 / IR</b>。本简报仅整理公开信息，不构成投资建议。
+    </section>
+  </main>
+</body>
+</html>

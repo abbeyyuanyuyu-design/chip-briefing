@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="袁雨雨" />
+<title>全球芯片供应链每日动态简报 · 2026 / 06 / 29</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --bg-2:#eef3f9;
+    --panel:#ffffff;
+    --panel-soft:#f8fbff;
+    --border:#d9e3f0;
+    --text:#16202a;
+    --muted:#5f6b7a;
+    --accent:#2f6feb;
+    --accent-soft:#eaf2ff;
+    --green:#1f9d55;
+    --red:#d1242f;
+    --gray:#6b7280;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .poster{max-width:1040px;margin:0 auto;padding:16px 14px 24px}
+  .hero{background:linear-gradient(135deg,#ffffff 0%,#f2f7ff 100%);border:1px solid #cfe0ff;border-radius:18px;padding:18px 18px 14px;box-shadow:0 8px 24px rgba(33,58,102,.06)}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid #cfe0ff;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+  h1{margin:10px 0 6px;font-size:28px;line-height:1.15;letter-spacing:.1px}
+  .subtitle{font-size:13px;color:#314154;line-height:1.6;max-width:880px}
+  .meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .meta span{padding:4px 8px;border-radius:999px;background:#f6f9fc;border:1px solid #e3eaf3}
+  .header-actions{margin-top:10px;display:flex;justify-content:flex-end}
+  .archive-button{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#ffffff;border:1px solid #cfe0ff;color:var(--accent);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.2px;white-space:nowrap;transition:all .15s ease}
+  .archive-button:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-1px)}
+  .archive-button svg{width:10px;height:10px}
+  .signal-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .signal-box{background:#fbfdff;border:1px solid #e0e9f5;border-radius:12px;padding:10px 10px 9px}
+  .signal-box .k{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.65px}
+  .signal-box .v{margin-top:4px;font-size:18px;font-weight:800;line-height:1.15}
+  .signal-box .s{margin-top:4px;color:#526174;font-size:11px;line-height:1.45}
+  .section{margin-top:18px}
+  .section-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 12px;background:linear-gradient(135deg,#ffffff 0%,#f3f7ff 100%);border:1px solid #cfe0ff;border-radius:12px}
+  .section-head .idx{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:1px solid #cfe0ff;padding:3px 8px;border-radius:999px;letter-spacing:.4px}
+  .section-head h2{margin:0;font-size:16px;letter-spacing:.1px;flex:1}
+  .section-head .note{font-size:11px;color:var(--muted);font-family:var(--mono)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel) 0%,var(--panel-soft) 100%);border:1px solid var(--border);border-radius:14px;padding:13px 13px 11px;overflow:hidden;min-height:200px}
+  .card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+  .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:7px}
+  .tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.25px;border:1px solid transparent;white-space:nowrap}
+  .tag.green{color:var(--green);background:#e9f8ef;border-color:#bde7cb}
+  .tag.red{color:var(--red);background:#fdecec;border-color:#f6c2c6}
+  .tag.gray{color:var(--gray);background:#f1f3f5;border-color:#dde2e7}
+  .sector{font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+  .headline{margin:0 0 7px;font-size:16.5px;font-weight:800;line-height:1.3}
+  .summary{color:#3c4a5c;font-size:12.5px;line-height:1.58;margin-bottom:8px}
+  .impact{padding:8px 9px;border-radius:10px;background:#eff5ff;border:1px solid #d8e6ff;font-size:11.8px;line-height:1.55;color:#27476b}
+  .bottom{margin-top:auto;padding-top:8px;border-top:1px dashed #dbe4ee;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .bottom .line{font-size:10.5px;color:var(--muted);font-family:var(--mono);flex:1;min-width:0}
+  .read-more{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#ffffff;border:1px solid #cfe0ff;color:var(--accent);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.2px;white-space:nowrap;transition:all .15s ease}
+  .read-more:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-1px)}
+  .read-more svg{width:10px;height:10px}
+  .empty-card{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#fbfcfe;border:1px dashed #cdd9e8;border-radius:14px;padding:14px 15px;min-height:120px}
+  .empty-card .t{font-size:13px;font-weight:800;color:#41506a}
+  .empty-card .d{margin-top:6px;font-size:11.6px;line-height:1.6;color:var(--muted)}
+  .footer{margin-top:14px;background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:11px 15px;color:var(--muted);font-size:12px;line-height:1.7;text-align:left}
+  @media (max-width:900px){.signal-strip{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}h1{font-size:24px}}
+  @media (max-width:620px){.poster{padding:10px 10px 18px}.hero{padding:14px 14px 12px;border-radius:14px}.signal-strip{grid-template-columns:1fr 1fr;gap:6px}.grid{grid-template-columns:1fr}h1{font-size:21px}.headline{font-size:15.5px}.card{padding:11px 11px 10px;min-height:auto}}
+</style>
+</head>
+<body>
+  <main class="poster">
+    <section class="hero">
+      <div class="eyebrow">GLOBAL SEMI SUPPLY CHAIN · 1 DAY</div>
+      <h1>全球芯片供应链每日动态简报 2026 / 06 / 29</h1>
+      <div class="subtitle">本期五大主线：韩国把晶圆厂、HBM 封装与 AI 数据中心绑定推进，国产服务器 DRAM 导入开始进入头部互联网客户，国产 EDA+IP 与特色材料量产同步推进，AI 需求继续向设备材料和终端价格传导，国内智算集群建设再获政策加码。</div>
+      <div class="header-actions">
+        <a class="archive-button" href="https://abbeyyuanyuyu-design.github.io/chip-briefing/archive_index.html" target="_blank" rel="noopener">📂 历史存档
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="meta">
+        <span>生成时间 2026-06-30 15:00 CST</span>
+        <span>分析师 袁雨雨</span>
+        <span>覆盖 06/29 单日</span>
+        <span>条目 10 条</span>
+        <span>形式 单文件 HTML</span>
+      </div>
+      <div class="signal-strip">
+        <div class="signal-box">
+          <div class="k">判断 01</div>
+          <div class="v">韩国产能一体化加码</div>
+          <div class="s">晶圆制造、HBM 封装和 AI 数据中心被放进同一轮国家级投资框架。</div>
+        </div>
+        <div class="signal-box">
+          <div class="k">判断 02</div>
+          <div class="v">存储从现货走向长约</div>
+          <div class="s">价格诉讼、长期供货协议与终端涨价同时出现，说明紧供给仍在延续。</div>
+        </div>
+        <div class="signal-box">
+          <div class="k">判断 03</div>
+          <div class="v">设计工具链开始整合</div>
+          <div class="s">EDA+IP 平台化动作出现，国产设计基础设施向一体化演进。</div>
+        </div>
+        <div class="signal-box">
+          <div class="k">判断 04</div>
+          <div class="v">AI 需求外溢到全链条</div>
+          <div class="s">从设备材料到工业利润与消费电子定价，AI 正在把芯片约束传导到更多环节。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 01</span>
+        <h2>晶圆代工 &amp; 先进封装</h2>
+        <span class="note">先进制程 · CoWoS / FOPLP / 玻璃基板 · 产能</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="top">
+            <div class="sector">Foundry · Korea Expansion</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">Reuters：三星电子与 SK 海力士将参与韩国两座新晶圆基地建设</div>
+          <div class="summary">路透 6 月 29 日报道，韩国政府宣布由三星电子和 SK 海力士参与推进新的半导体制造基地投资。对供应链而言，这不是单一扩厂新闻，而是把新增晶圆制造能力与后续存储、封装资源保障一并前置布局。</div>
+          <div class="impact"><b>影响：</b>韩国本轮动作意在把先进制造能力继续留在本土，未来设备、材料、洁净室和工程服务订单将先受益，HBM 相关配套也会被同步拉动。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · Reuters</div>
+            <a class="read-more" href="https://www.reuters.com/world/asia-pacific/samsung-electronics-sk-hynix-invest-two-new-fabrication-sites-south-korea-2026-06-29/" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <div class="empty-card">
+          <div class="t">本板块其余方向暂无更强新增</div>
+          <div class="d">截至 06/29 统计窗口，CoWoS / FOPLP / 玻璃基板领域未检索到比上述事件更适合单独成卡的同日高确定性新增公开信息。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 02</span>
+        <h2>存储器（DRAM / NAND / HBM）</h2>
+        <span class="note">HBM 供需 · DRAM 价格 · NAND 出清</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · Litigation</div>
+            <div class="tag red">风险</div>
+          </div>
+          <div class="headline">TrendForce：三星、SK 海力士、美光因 DRAM 供给操纵指控遭集体诉讼</div>
+          <div class="summary">TrendForce 6 月 29 日称，三星、SK 海力士和美光在美国面临集体诉讼。原告指控三家厂商以转向 HBM 为由压缩传统 DRAM 供给，导致近几年价格大幅走高。</div>
+          <div class="impact"><b>影响：</b>这说明 HBM 优先策略已经开始向传统 DRAM 客群传导压力，PC、工业和服务器客户将更关注二供、长约与库存安全垫。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · TrendForce</div>
+            <a class="read-more" href="https://www.trendforce.com/news/2026/06/29/news-samsung-sk-hynix-micron-face-u-s-class-action-lawsuit-over-alleged-dram-supply-manipulation/" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · Long-Term Agreements</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">上海证券报：联想同时与三星、SK 海力士、美光签订存储长协</div>
+          <div class="summary">上海证券报 6 月 29 日独家称，联想不仅是美光长期协议客户，也与三星和 SK 海力士签有存储产品长期供货协议。苹果、戴尔、华硕等被列为优先供应对象，反映头部客户正用长约锁定 DRAM / NAND 供给。</div>
+          <div class="impact"><b>影响：</b>在现货仍紧的背景下，头部整机厂通过长协提前锁货，会进一步压缩中小客户的议价空间，也强化三大存储厂对优先客户分层供货的能力。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · 上海证券报</div>
+            <a class="read-more" href="http://www.cnstock.com/commonDetail/735824" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · End-Market Pass-Through</div>
+            <div class="tag gray">中性</div>
+          </div>
+          <div class="headline">证券时报：苹果、微软提价，存储芯片成本开始向终端传导</div>
+          <div class="summary">证券时报 6 月 29 日指出，在 AI 基础设施需求扩张和存储芯片持续涨价的背景下，苹果对多款硬件产品实施全球提价，微软也表示关键零部件成本上升，显示存储价格已不再停留在上游，而是开始传导到消费电子终端。</div>
+          <div class="impact"><b>影响：</b>这意味着存储紧平衡并未缓解，且涨价开始被终端品牌接受并外溢到整机 ASP，对下半年终端需求弹性和备货节奏都会形成新约束。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · 证券时报</div>
+            <a class="read-more" href="https://www.stcn.com/article/detail/3984199.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Memory · China DRAM</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">CXMT 拿下腾讯订单，国产服务器 DRAM 导入提速</div>
+          <div class="summary">6 月 29 日公开报道显示，长鑫存储（CXMT）拿下腾讯服务器 DRAM 订单，成为国产存储导入头部互联网客户的重要进展。长期协议覆盖服务器内存供应，说明国产 DRAM 已开始切入核心算力场景。</div>
+          <div class="impact"><b>影响：</b>这不仅强化长鑫存储在国产服务器内存中的地位，也会继续带动 DRAM 扩产、验证和配套设备投入，提升国内存储链的话语权。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · DigiTimes / Reuters</div>
+            <a class="read-more" href="https://www.digitimes.com/news/a20260629VL215/equipment-dram-cxmt-tencent-yole.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 03</span>
+        <h2>算力芯片 &amp; IC 厂商动态</h2>
+        <span class="note">算力芯片 · 新品发布 · 国际 &amp; 国产 IC 厂商动态</span>
+      </div>
+      <div class="grid">
+        <div class="empty-card">
+          <div class="t">本期暂无适合单独成卡的同日新增</div>
+          <div class="d">截至 06/29 统计窗口，未检索到比本期已纳入条目更强、且能单独代表 CPU / GPU / ASIC / 国产算力芯片新增进展的同日高确定性公开信息。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 04</span>
+        <h2>IP · EDA · Design Services</h2>
+        <span class="note">IP 授权 · EDA 工具链 · 设计服务</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="top">
+            <div class="sector">EDA + IP · M&amp;A</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">概伦电子收购锐成芯微及纳能微获注册通过，EDA+IP 平台化继续推进</div>
+          <div class="summary">6 月 29 日公开信息显示，概伦电子收购半导体 IP 企业锐成芯微及其控股纳能微的交易获中国证监会注册通过。事件核心不只是并购完成，而是国产设计基础设施开始把 EDA 工具与 IP 资产做一体化整合。</div>
+          <div class="impact"><b>影响：</b>当设计复杂度被 AI、Chiplet 和先进封装推高后，EDA 与 IP 的协同能力会变成客户粘性的重要来源，国产链有望从单点替代转向平台式渗透。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · 新浪财经转引</div>
+            <a class="read-more" href="http://m.toutiao.com/group/7656681044808090112/" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 05</span>
+        <h2>设备材料 &amp; 基板</h2>
+        <span class="note">设备 · 材料 · 基板 · CPO / 硅光</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="top">
+            <div class="sector">Equipment · Upstream Demand</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">财联社：AI 投资热潮继续向上游设备与先进封装环节扩散</div>
+          <div class="summary">财联社检索结果显示，6 月 29 日市场观点继续强调 AI 基础设施需求正从逻辑和存储扩产，外溢到先进封装、混合键合、测试、量测和关键材料环节，上游半导体设备商的业绩弹性被进一步重估。</div>
+          <div class="impact"><b>影响：</b>这说明设备材料环节不再只是跟随晶圆厂资本开支，而是在 AI 时代成为最先被提前定价的瓶颈层，国内替代与新增产能都会受益。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · 财联社</div>
+            <a class="read-more" href="https://m.cls.cn/detail/2404415" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Materials · SOI</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">Soitec 与 ZenSemi 合作推进 300mm BCD-on-SOI 高量产</div>
+          <div class="summary">Soitec 6 月 29 日发布消息称，将与中国特色工艺晶圆厂 ZenSemi 合作推动 300mm BCD-on-SOI 技术高量产，目标覆盖 AI 数据中心、EV、人形机器人和工业应用中的下一代功率电子需求。</div>
+          <div class="impact"><b>影响：</b>AI 数据中心电源、车载与机器人场景正在把 SOI 材料从射频与特殊工艺扩展到功率与混合信号平台，材料厂与特色工艺晶圆厂的绑定会更紧。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · Soitec / GlobeNewswire</div>
+            <a class="read-more" href="https://www.globenewswire.com/news-release/2026/06/29/3318663/0/en/Soitec-and-ZenSemi-Partner-to-Scale-300mm-BCD-on-SOI-Production-for-Next-Generation-Power-Electronics.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="idx">SECTION 06</span>
+        <h2>最新政策 &amp; AI 基建 &amp; BD 动态</h2>
+        <span class="note">管制 · 补贴 · AI 算力布局 · 字节跳动 BD</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="top">
+            <div class="sector">Policy · Korea</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">Reuters：韩国推出 5760 亿美元 AI 芯片驱动计划，锁定三星与 SK 海力士</div>
+          <div class="summary">路透 6 月 29 日报道，韩国推出大规模 AI 芯片驱动计划，核心目标是巩固全球领导地位。半导体、物理 AI 和 AI 数据中心被同时纳入支柱项目，表明韩国正在把制造端和 AI 基建端统筹推进。</div>
+          <div class="impact"><b>影响：</b>这不仅会推高韩国本土的晶圆、HBM 和封装投资，也会对全球设备、材料和算力基础设施资源形成新的竞争压力。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · Reuters</div>
+            <a class="read-more" href="https://www.reuters.com/world/asia-pacific/south-korean-president-unveil-massive-ai-chip-investment-drive-2026-06-29/" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <div class="sector">Policy · China AI</div>
+            <div class="tag green">机会</div>
+          </div>
+          <div class="headline">新华社：国务院常务会议听取人工智能发展情况汇报，明确推进超大规模智算集群建设</div>
+          <div class="summary">新华社 6 月 29 日发布国务院常务会议通稿称，要加力推进人工智能创新突破，加快关键技术攻关和超大规模智算集群建设，强化高质量数据供给，并加强人才、资金等要素保障。</div>
+          <div class="impact"><b>影响：</b>这为国产算力、先进半导体制造、服务器、液冷、电力与数据基础设施继续提供政策托底，也会增强本土采购与资本开支的可持续性预期。</div>
+          <div class="bottom">
+            <div class="line">2026-06-29 · 新华社</div>
+            <a class="read-more" href="https://www.news.cn/politics/leaders/20260629/86e9fb4d9aeb446682c45df08838eed6/c.html" target="_blank" rel="noopener">阅读原文 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          </div>
+        </article>
+
+        <div class="empty-card">
+          <div class="t">字节跳动 BD 本期暂无单列新增</div>
+          <div class="d">截至本期统计窗口，未检索到字节跳动在芯片采购、AI 基建和合作签约方面适合单独成卡的 06/29 同日新增公开信息。</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+<strong>信源白名单</strong>（本期实际使用，海外第一手优先）：Reuters、TrendForce、DigiTimes、GlobeNewswire；厂商官方渠道：Soitec。<br>
+<strong>免责声明</strong>：以上信息基于公开报道整理，部分原始报道（FT / Bloomberg / SCMP 等）可能需要订阅访问；数据口径以原文为准；本页仅提炼供应链最相关信号，不构成投资建议。
+    </footer>
+  </main>
+</body>
+</html>
